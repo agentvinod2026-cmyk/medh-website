@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedSolutions | Healthcare Payer Systems Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f2740;
+      --blue: #1f5fa8;
+      --teal: #1aa3a3;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #f8fbfd;
+      --card: #ffffff;
+      --white: #ffffff;
+      --shadow: 0 18px 40px rgba(15, 39, 64, 0.08);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(26, 163, 163, 0.1);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .section-head {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 36px;
+      max-width: 760px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(255,255,255,0.9);
+      border-bottom: 1px solid rgba(226,232,240,0.8);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-mark {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+    }
+
+    .brand-mark span { color: var(--teal); }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .nav-links a:hover,
+    .footer-links a:hover { color: var(--blue); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 12px 24px rgba(31, 95, 168, 0.18);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); background: #184f8d; }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: rgba(255,255,255,0.35);
+      color: var(--white);
+    }
+
+    .btn-secondary.dark {
+      color: var(--blue);
+      border-color: var(--line);
+      background: var(--white);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(26,163,163,0.14), transparent 34%),
+        linear-gradient(135deg, #081a2b 0%, #0f2740 48%, #113a60 100%);
+      color: var(--white);
+      padding: 72px 0 92px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      margin: 18px 0 18px;
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+      max-width: 760px;
+    }
+
+    .hero-copy p {
+      margin: 0 0 28px;
+      max-width: 690px;
+      color: rgba(255,255,255,0.84);
+      font-size: 19px;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 18px;
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-points li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: rgba(255,255,255,0.88);
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    .hero-points li::before {
+      content: "•";
+      color: #74f0e1;
+      font-size: 22px;
+      line-height: 1;
+      margin-top: -2px;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9fdfe3;
+    }
+
+    .hero-card p {
+      margin: 0 0 22px;
+      color: rgba(255,255,255,0.84);
+      font-size: 15px;
+    }
+
+    .mini-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .mini-stat {
+      background: rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 6px;
+    }
+
+    .mini-stat span {
+      color: rgba(255,255,255,0.8);
+      font-size: 14px;
+    }
+
+    .trust-strip {
+      padding: 18px 0;
+      background: #f0f7fb;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .trust-grid div {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      text-align: center;
+    }
+
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-copy {
+      display: grid;
+      gap: 18px;
+    }
+
+    .about-copy p,
+    .about-copy li,
+    .service-card p,
+    .platform-card p,
+    .cta-card p,
+    .contact-card p {
+      color: var(--muted);
+    }
+
+    .value-grid,
+    .services-grid,
+    .platform-grid,
+    .roles-grid,
+    .engagement-grid,
+    .contact-grid,
+    .footer-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .value-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .value-card h3,
+    .service-card h3,
+    .platform-card h3,
+    .role-card h3,
+    .engagement-card h3,
+    .contact-card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.2;
+      color: var(--navy);
+    }
+
+    .value-card p,
+    .service-card p,
+    .platform-card p,
+    .engagement-card p,
+    .contact-card p { margin: 0; }
+
+    .services-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .service-card ul,
+    .platform-card ul,
+    .engagement-card ul,
+    .role-card ul {
+      margin: 16px 0 0;
+      padding-left: 18px;
+      color: var(--ink);
+    }
+
+    .service-card li,
+    .platform-card li,
+    .engagement-card li,
+    .role-card li {
+      margin-bottom: 8px;
+    }
+
+    .service-card {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .service-kicker,
+    .platform-kicker,
+    .role-kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .platform-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: start;
+    }
+
+    .platform-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .platform-pill {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: #fbfdff;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .roles-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .role-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .role-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 28px;
+      margin-top: 18px;
+    }
+
+    .role-columns div {
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--line);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .engagement-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cta-band {
+      padding: 0 0 88px;
+    }
+
+    .cta-card {
+      background: linear-gradient(135deg, #0f2740 0%, #1f5fa8 100%);
+      color: var(--white);
+      padding: 42px;
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .cta-card h2 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .cta-card p { margin: 0; color: rgba(255,255,255,0.82); }
+
+    .contact-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .contact-item {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fbfdff;
+    }
+
+    footer {
+      background: #081a2b;
+      color: rgba(255,255,255,0.82);
+      padding: 36px 0;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+    }
+
+    .footer-brand strong {
+      display: block;
+      color: var(--white);
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .about-wrap,
+      .platform-grid,
+      .cta-card,
+      .contact-grid,
+      .footer-grid,
+      .services-grid,
+      .engagement-grid,
+      .value-grid,
+      .roles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .nav { flex-direction: column; align-items: flex-start; padding: 18px 0; }
+      .nav-links { flex-wrap: wrap; gap: 14px 18px; }
+      .hero { padding-top: 46px; }
+      .hero-points,
+      .platform-list,
+      .role-columns,
+      .mini-stat-grid,
+      .trust-grid { grid-template-columns: 1fr; }
+      .section { padding: 72px 0; }
+      .cta-card,
+      .card,
+      .role-card,
+      .service-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="MedSolutions home">
+        <div class="brand-mark">Med<span>Solutions</span></div>
+        <div class="brand-sub">Healthcare Payer Systems Consulting</div>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#roles">Talent</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Payer Technology Delivery</span>
+          <h1>Healthcare IT consultants built for payer systems and care management operations.</h1>
+          <p>
+            MedSolutions helps health plans, managed care organizations, and healthcare technology teams implement,
+            support, and optimize the systems that power care management, utilization management, population health,
+            integrations, and operational delivery.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#contact">Schedule a Consultation</a>
+            <a class="btn btn-secondary" href="#services">Explore Services</a>
+          </div>
+          <ul class="hero-points">
+            <li>GuidingCare, HealthEdge, ZeOmega, payer workflow support</li>
+            <li>Implementation, optimization, production support, and staffing</li>
+            <li>Business and technical consultants who ramp up fast</li>
+            <li>Flexible delivery for projects, SMEs, and operational support</li>
+          </ul>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Where We Add Value</h3>
+          <p>
+            We bridge business operations and technical delivery so healthcare organizations can move faster,
+            reduce friction, and get more value from their payer platforms.
+          </p>
+          <div class="mini-stat-grid">
+            <div class="mini-stat">
+              <strong>Health Plans</strong>
+              <span>Implementation, stabilization, and production support</span>
+            </div>
+            <div class="mini-stat">
+              <strong>Care Mgmt</strong>
+              <span>Workflow design, optimization, reporting, and user support</span>
+            </div>
+            <div class="mini-stat">
+              <strong>Integrations</strong>
+              <span>Interfaces, APIs, downstream handoffs, and operational readiness</span>
+            </div>
+            <div class="mini-stat">
+              <strong>Consulting</strong>
+              <span>Project leadership, analysts, trainers, and solution expertise</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div>Care Management Systems</div>
+        <div>Utilization & Population Health Workflows</div>
+        <div>Payer Operations & Delivery Support</div>
+        <div>Business + Technical Consulting Talent</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">About MedSolutions</span>
+          <h2>A consulting partner that understands payer systems from both the workflow and delivery side.</h2>
+          <p>
+            We support organizations that rely on healthcare payer platforms to run critical operations. Our team combines
+            implementation discipline, domain understanding, and hands-on consulting expertise to help clients launch,
+            stabilize, and improve complex systems that support care delivery and business operations.
+          </p>
+        </div>
+
+        <div class="about-wrap">
+          <div class="card about-copy">
+            <h3 style="margin:0; font-size:28px; color:var(--navy);">What makes us different</h3>
+            <p>
+              We are not a generic staffing vendor. MedSolutions focuses on healthcare payer systems, care management processes,
+              and the people required to make implementations successful. That means you get consultants who understand platform
+              behavior, business workflows, stakeholder alignment, and the day-to-day realities of production support.
+            </p>
+            <p>
+              Our approach is simple: deliver consultants who can contribute quickly, communicate clearly, and help move work
+              forward with less rework and more operational confidence.
+            </p>
+          </div>
+          <div class="value-grid">
+            <div class="card value-card">
+              <h3>Deep domain fit</h3>
+              <p>Focused on payer systems, care management, utilization workflows, reporting, and operational delivery.</p>
+            </div>
+            <div class="card value-card">
+              <h3>Flexible support</h3>
+              <p>Project-based consulting, short-term expertise, staff augmentation, and production support coverage.</p>
+            </div>
+            <div class="card value-card">
+              <h3>Consultants who execute</h3>
+              <p>Business, technical, and delivery professionals who can translate needs into action and keep momentum high.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" style="background:var(--bg); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Services</span>
+          <h2>Consulting services designed for healthcare payer platforms and delivery teams.</h2>
+          <p>
+            From implementation planning to steady-state support, we provide the expertise needed to keep programs moving,
+            systems aligned, and users supported.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-kicker">Implementation Support</span>
+            <h3>Platform implementation and stabilization</h3>
+            <p>We help clients launch new capabilities, support rollouts, and reduce implementation friction across business and technical teams.</p>
+            <ul>
+              <li>Requirements, workflow mapping, and operational readiness</li>
+              <li>Configuration coordination and testing support</li>
+              <li>Issue tracking, stakeholder alignment, and go-live support</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <span class="service-kicker">Optimization</span>
+            <h3>Workflow and configuration improvement</h3>
+            <p>We analyze current-state pain points and help streamline processes tied to authorizations, reporting, care management, and handoffs.</p>
+            <ul>
+              <li>Workflow design and process refinement</li>
+              <li>Configuration assessment and optimization support</li>
+              <li>Business analysis and gap identification</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <span class="service-kicker">Operational Support</span>
+            <h3>Production support and issue resolution</h3>
+            <p>We provide experienced consultants who can support day-to-day operations, triage issues, and help maintain delivery continuity.</p>
+            <ul>
+              <li>Defect triage and business support coordination</li>
+              <li>Reporting, user support, and release readiness</li>
+              <li>Cross-team communication and follow-through</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <span class="service-kicker">Integration</span>
+            <h3>Interfaces, APIs, and downstream coordination</h3>
+            <p>We support integration-heavy environments where payer systems interact with external vendors, internal platforms, and reporting pipelines.</p>
+            <ul>
+              <li>API and integration analysis support</li>
+              <li>Data mapping, validation, and handoff coordination</li>
+              <li>Business-to-technical translation for delivery teams</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <span class="service-kicker">Advisory</span>
+            <h3>SME consulting and program leadership</h3>
+            <p>We provide consultants who can lead workstreams, support decision-making, and bring structure to complex implementation efforts.</p>
+            <ul>
+              <li>Program and project management support</li>
+              <li>SME guidance for payer system initiatives</li>
+              <li>Training, documentation, and process adoption</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <span class="service-kicker">Talent Solutions</span>
+            <h3>Healthcare IT staff augmentation</h3>
+            <p>When you need the right people quickly, we provide consultants who understand healthcare environments and can contribute with minimal ramp-up.</p>
+            <ul>
+              <li>Short-term and long-term consulting support</li>
+              <li>Business, QA, reporting, and technical roles</li>
+              <li>Flexible engagement models aligned to your needs</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="platforms">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Platform Expertise</span>
+          <h2>We support the systems and workflows that healthcare payer teams depend on every day.</h2>
+          <p>
+            Our focus is on payer-side technology environments, care management operations, and the consulting talent required to make those systems work better.
+          </p>
+        </div>
+
+        <div class="platform-grid">
+          <div class="card platform-card">
+            <span class="platform-kicker">Core Platforms</span>
+            <h3>Healthcare payer and care management systems</h3>
+            <p>
+              We support consulting engagements across leading platforms and related operational ecosystems, with flexibility to align to your specific environment.
+            </p>
+            <div class="platform-list">
+              <div class="platform-pill">GuidingCare</div>
+              <div class="platform-pill">HealthEdge</div>
+              <div class="platform-pill">ZeOmega</div>
+              <div class="platform-pill">Care Management Platforms</div>
+              <div class="platform-pill">Population Health Workflows</div>
+              <div class="platform-pill">Utilization Management Processes</div>
+            </div>
+          </div>
+
+          <div class="card platform-card">
+            <span class="platform-kicker">What We Understand</span>
+            <h3>Business and technical realities of payer delivery</h3>
+            <ul>
+              <li>Care management and utilization workflows</li>
+              <li>Configuration, testing, and release support</li>
+              <li>Reporting, analytics, and operational visibility</li>
+              <li>Integrations, APIs, and downstream dependencies</li>
+              <li>User support, process adoption, and stakeholder communication</li>
+              <li>Cross-functional coordination between business, vendor, and IT teams</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roles" style="background:var(--bg); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Talent We Provide</span>
+          <h2>The right consultants for healthcare payer implementations, support, and optimization work.</h2>
+          <p>
+            We place professionals who can support delivery from requirements through stabilization, whether you need a single consultant or a broader project team.
+          </p>
+        </div>
+
+        <div class="roles-grid">
+          <div class="role-card">
+            <span class="role-kicker">Business & Delivery Roles</span>
+            <h3>Operational and functional support talent</h3>
+            <div class="role-columns">
+              <div>Business &amp; Configuration Analyst</div>
+              <div>Reporting Analyst</div>
+              <div>QA Analyst</div>
+              <div>Program/Project Manager</div>
+              <div>Trainer</div>
+              <div>Clinical Consultant</div>
+            </div>
+          </div>
+
+          <div class="role-card">
+            <span class="role-kicker">Technical & Architecture Roles</span>
+            <h3>Technical consulting for complex payer environments</h3>
+            <div class="role-columns">
+              <div>Enterprise Architect / Solutions Architect</div>
+              <div>Database Administrator</div>
+              <div>IT Systems Administrator</div>
+              <div>Integration Analyst</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Engagement Models</span>
+          <h2>Flexible support based on your timeline, team, and delivery needs.</h2>
+        </div>
+
+        <div class="engagement-grid">
+          <div class="card engagement-card">
+            <h3>Staff augmentation</h3>
+            <p>Add experienced consultants to your team quickly for implementation, reporting, QA, configuration, or operational support work.</p>
+          </div>
+          <div class="card engagement-card">
+            <h3>Project-based consulting</h3>
+            <p>Use MedSolutions for specific workstreams, targeted initiatives, or platform-focused consulting needs with clear ownership and accountability.</p>
+          </div>
+          <div class="card engagement-card">
+            <h3>SME advisory support</h3>
+            <p>Bring in specialized expertise for solution direction, workflow guidance, issue resolution, or strategic planning tied to payer systems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <h2>Need payer systems consultants who can contribute fast?</h2>
+            <p>
+              Whether you need implementation support, production stabilization, workflow optimization, or highly targeted healthcare IT talent,
+              MedSolutions can help you build the right team for the work ahead.
+            </p>
+          </div>
+          <div class="btn-row" style="justify-content:flex-start;">
+            <a class="btn btn-primary" href="#contact">Talk to MedSolutions</a>
+            <a class="btn btn-secondary dark" href="#roles">View Roles</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Contact</span>
+          <h2>Let’s talk about your healthcare IT consulting needs.</h2>
+          <p>
+            Tell us what platform, project, or team challenge you’re working through, and we’ll help identify the right support model.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card contact-card">
+            <h3>Start the conversation</h3>
+            <p>We support healthcare organizations looking for specialized consulting talent across payer platforms, implementations, and support initiatives.</p>
+            <div class="contact-list">
+              <div class="contact-item"><strong>Email:</strong> info@medhsolutions.com</div>
+              <div class="contact-item"><strong>Focus:</strong> Healthcare payer systems, care management platforms, consulting and staffing</div>
+              <div class="contact-item"><strong>Engagements:</strong> Staff augmentation, project support, SME advisory</div>
+            </div>
+          </div>
+
+          <div class="card contact-card">
+            <h3>What to include when you reach out</h3>
+            <ul>
+              <li>Platform or system involved</li>
+              <li>Type of support needed</li>
+              <li>Timeline and team structure</li>
+              <li>Any priority roles or skill sets</li>
+              <li>Project goals, pain points, or current blockers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>MedSolutions</strong>
+        <div>Healthcare payer systems consulting for implementation, support, and delivery.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#roles">Talent</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
